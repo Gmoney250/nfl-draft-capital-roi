@@ -1,0 +1,12 @@
+{
+ "_comment": "Copy to applicant.json and fill in. Rounds: ED1, ED2, EA, RD.",
+ "home_latlon": [
+  39.8283,
+  -98.5795
+ ],
+ "home_state": "KS",
+ "submitted": {
+  "Example University": "ED1"
+ },
+ "not_submitted": []
+}

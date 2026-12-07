@@ -1,0 +1,4 @@
+__pycache__/
+# personal inputs and outputs that include them
+applicant.json
+goals_rankings_*.csv
