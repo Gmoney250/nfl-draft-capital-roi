@@ -33,7 +33,8 @@ Pillars (default profile):
                 (measured) 5, happiness (half retention rate, measured) 10
   FREEDOM  10   curriculum freedom 50, free time (inverse of grind/deflation) 50
   PLACE    15   food 35, weather 30, city 20, gym 15
-  HOME      5   distance from home (measured)
+  HOME      0   distance from home (measured; off by default, the applicant
+                said it doesn't matter)
 
 Admission odds are deliberately NOT in the fit score. They feed a separate
 Monte Carlo that answers "is this application worth sending, given the schools
@@ -68,16 +69,16 @@ HOME_STATE = APPLICANT["home_state"]
 
 # ── Profiles: pillar weights and sub-weights ─────────────────────────────────
 PROFILES = {
-    "default": {"career": 40, "life": 30, "freedom": 10, "place": 15, "home": 5,
+    "default": {"career": 40, "life": 30, "freedom": 10, "place": 15, "home": 0,
                 "career_sub": {"major_earn": 25, "ib": 20, "quant": 15, "startup": 12,
                                "alumni": 10, "stats_ds": 10, "earn10": 8}},
-    "quant":   {"career": 50, "life": 25, "freedom": 5, "place": 15, "home": 5,
+    "quant":   {"career": 50, "life": 25, "freedom": 5, "place": 15, "home": 0,
                 "career_sub": {"major_earn": 25, "ib": 10, "quant": 30, "startup": 8,
                                "alumni": 8, "stats_ds": 12, "earn10": 7}},
-    "ib":      {"career": 50, "life": 25, "freedom": 5, "place": 15, "home": 5,
+    "ib":      {"career": 50, "life": 25, "freedom": 5, "place": 15, "home": 0,
                 "career_sub": {"major_earn": 25, "ib": 35, "quant": 8, "startup": 8,
                                "alumni": 12, "stats_ds": 5, "earn10": 7}},
-    "life":    {"career": 25, "life": 40, "freedom": 15, "place": 15, "home": 5,
+    "life":    {"career": 25, "life": 40, "freedom": 15, "place": 15, "home": 0,
                 "career_sub": {"major_earn": 25, "ib": 20, "quant": 15, "startup": 12,
                                "alumni": 10, "stats_ds": 10, "earn10": 8}},
 }
@@ -365,8 +366,9 @@ def build(profile: str = "default") -> List[dict]:
         place = (PLACE_SUB["food"] * u.food_quality_score + PLACE_SUB["weather"] * weather
                  + PLACE_SUB["city_quality"] * u.city_quality
                  + PLACE_SUB["gym_quality"] * u.gym_quality) / 100
+        wsum = W["career"] + W["life"] + W["freedom"] + W["place"] + W["home"]
         fit = (W["career"] * career + W["life"] * life + W["freedom"] * freedom
-               + W["place"] * place + W["home"] * home) / 100
+               + W["place"] * place + W["home"] * home) / wsum
 
         rate = rec.get("latest.admissions.admission_rate.overall")
         public = u.type == "Public"
