@@ -1,5 +1,5 @@
 """
-Fremian University Index  v3.2
+Fremian University Index  v3.3
 Four pillars, weighted by personal priority:
   LSS — Life Preparedness & Success   50%
   SSS — Social Scene Score            30%
@@ -13,6 +13,14 @@ SSS sub-weights v3.2 (peer attractiveness split out):
   social_vibrancy            30%  fun events, nightlife, energy
   peer_intellectual_caliber  20%  genius factor
   dating_social_culture      10%  hookup culture, Greek life, dating scene
+
+LSS sub-weights: median_earnings 50%, alumni_impact 40%, career_placement 10%.
+grad_school_quality and life_satisfaction are recorded but NOT weighted
+(dropped in v3.1). goals_index.py uses life_satisfaction.
+
+v3.3: filled 3 schools missing from WEATHER (UIUC, West Point, Naval Academy),
+removed an orphan WEATHER key (Duquesne). Every sub-score here is an estimate;
+see goals_index.py for measured College Scorecard data.
 """
 
 import csv
@@ -183,7 +191,6 @@ WEATHER = {
     "University of Pittsburgh": 49,
     "Penn State University": 50,
     "Drexel University": 55,
-    "Duquesne University": 49,
     "Dartmouth College": 42,
     "University of New Hampshire": 44,
     "Middlebury College": 40,
@@ -237,6 +244,10 @@ WEATHER = {
     "Arizona State University": 76,
     "University of Oregon": 57,
     "Williams College": 47,
+    # v3.3: these three were missing and silently defaulted to 58
+    "University of Illinois Urbana-Champaign": 44,
+    "United States Military Academy (West Point)": 45,
+    "United States Naval Academy": 60,
 }
 
 
